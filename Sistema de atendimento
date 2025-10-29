@@ -1,0 +1,88 @@
+//Sistema de atendimento com fila única (normal e prioritária)
+// Autor: Mário Chiúca e ELISEU CALAU
+#include <iostream>
+#include <deque>
+#include <vector>
+#include <string>
+using namespace std;
+
+
+int main() {
+	deque<string>clientes;
+	vector<string>historico;
+    int contador = 0;          // Contador de senhas
+    int opcao;
+
+    while (true) {
+        cout << "\n========== MENU ==========\n";
+        cout << "1. Retirar senha\n";
+        cout << "2. Atender cliente\n";
+        cout << "3. Listar fila\n";
+        cout << "4. Atendimento Prioritario\n";
+        cout << "5. Mostrar historico\n";
+        cout << "6. Sair\n";
+        cout << "\nEscolha uma opcao: ";
+        cin >> opcao;
+                // 1. Retirar senha normal (universal)
+        if (opcao == 1) {
+            contador++;
+            string senha = "A" + to_string(contador);
+            clientes.push_back(senha);
+            cout << "Senha gerada: " << senha << endl;
+        }
+        // 2. Atender cliente (escolher tipo de atendimento)
+        else if (opcao == 2) {
+            if (!clientes.empty()) {
+                cout << "Cliente "<<clientes.front()<<" foi atendido"<<endl;
+                string atendimentoN = clientes.front();
+				clientes.pop_front();
+                historico.push_back(atendimentoN + " atendimento normal");
+            } else {
+            	cout<<"Nenhum cliente na fila";
+
+        }
+}
+        else if (opcao == 3) {
+            if (clientes.empty()) {
+                cout << "Lista vazia.\n";
+            } else {
+                cout << "Clientes na fila: ";
+                for (auto s : clientes)
+                    cout << s << " ";
+                cout << endl;
+            }
+        }
+		        else if (opcao == 4) {
+            if (!clientes.empty()) {
+                cout << "Cliente "<<clientes.back()<<" foi atendido com prioridade"<<endl;
+                string atendimentoP = clientes.back();
+				clientes.pop_back();
+                historico.push_back(atendimentoP + " atendimento prioritario");
+            } else {
+            	cout<<"Nenhum cliente na fila";
+
+        }
+} 
+        else if (opcao == 5) {
+            cout << "\n==== HISTORICO DE ATENDIMENTOS ====\n";
+            if (historico.empty()) {
+                cout << "Ainda não há atendimentos registrados.\n";
+            } else {
+                for (const auto& h : historico) {
+                    cout << "- " << h << endl;
+                }
+            }
+        }        
+
+        else if (opcao == 6) {
+            cout << "Programa encerrado.\n";
+            break;
+        }
+
+        else {
+            cout << "Opcao invalida! Tente novamente.\n";
+        }
+    }
+
+    return 0;
+}
